@@ -75,6 +75,7 @@ def _create(argv) -> tuple[int, str, list]:
     calls: list = []
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        # not-a-gate: transport; run_gh records the gh call, matcher and body checks run for real
         code = gh_pr_create.main(argv, run_gh=lambda a: calls.append(a) or 0)
     return code, out.getvalue() + err.getvalue(), calls
 
