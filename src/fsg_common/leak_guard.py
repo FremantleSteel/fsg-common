@@ -1460,3 +1460,13 @@ def run(argv: list[str] | None, config: GuardConfig, *,
     _report_short_hits()
     _report_code_skips()
     return 1
+
+
+if __name__ == "__main__":
+    # crm#4064: this file is a library. Run directly it used to define everything,
+    # check nothing and exit 0, which reads as a pass. Refuse, and say where the
+    # command is. Exit 2 matches "nothing was checked" in `run()`.
+    print("REFUSED. fsg_common.leak_guard is a library and checks nothing when "
+          "run directly. Run the repo's scripts/check_no_client_data.py "
+          "(--files F --terms LIST) instead.", file=sys.stderr)
+    sys.exit(2)
