@@ -7,8 +7,8 @@
    "m_max_kg_per_m": "90_Lists!AI11",
    "steel_density_kg_m2_mm": "90_Lists!AJ25"
   },
-  "content_sha256": "595b411ab3b9bc18",
-  "generated": "2026-10-30",
+  "content_sha256": "5454b9c03d3b5d4e",
+  "generated": "2026-12-08",
   "note": "Duplicated from the live estimating workbook, not read at run time. Re-run scripts/refresh_from_workbook.py when the workbook's section list changes. Labour rates are deliberately not carried.",
   "sheet": "90_Lists",
   "source": "../fsg-estimating-tools/templates/FSG_Estimating_Template.xlsx"
@@ -6144,6 +6144,70 @@
    "plate_kg_per_m2": null,
    "plate_thickness_mm": null,
    "section_id": "32NB"
+  },
+  {
+   "build_default": "Stick",
+   "category": "HS",
+   "mass_kg_per_m": 12.0,
+   "plate_kg_per_m2": null,
+   "plate_thickness_mm": null,
+   "section_id": "165.1CHS3"
+  },
+  {
+   "build_default": "Stick",
+   "category": "HS",
+   "mass_kg_per_m": 108.0,
+   "plate_kg_per_m2": null,
+   "plate_thickness_mm": null,
+   "section_id": "323.9CHS14.2"
+  },
+  {
+   "build_default": "Stick",
+   "category": "HS",
+   "mass_kg_per_m": 232.94,
+   "plate_kg_per_m2": null,
+   "plate_thickness_mm": null,
+   "section_id": "609.6CHS15.9"
+  },
+  {
+   "build_default": "Stick",
+   "category": "HS",
+   "mass_kg_per_m": 234.0,
+   "plate_kg_per_m2": null,
+   "plate_thickness_mm": null,
+   "section_id": "609.6CHS16"
+  },
+  {
+   "build_default": "Stick",
+   "category": "HS",
+   "mass_kg_per_m": 292.54,
+   "plate_kg_per_m2": null,
+   "plate_thickness_mm": null,
+   "section_id": "762CHS15.9"
+  },
+  {
+   "build_default": "Stick",
+   "category": "HS",
+   "mass_kg_per_m": 312.54,
+   "plate_kg_per_m2": null,
+   "plate_thickness_mm": null,
+   "section_id": "813CHS15.9"
+  },
+  {
+   "build_default": "Stick",
+   "category": "HS",
+   "mass_kg_per_m": 332.53,
+   "plate_kg_per_m2": null,
+   "plate_thickness_mm": null,
+   "section_id": "863.6CHS15.9"
+  },
+  {
+   "build_default": "Stick",
+   "category": "HS",
+   "mass_kg_per_m": 588.53,
+   "plate_kg_per_m2": null,
+   "plate_thickness_mm": null,
+   "section_id": "965CHS25.4"
   }
  ]
 }
