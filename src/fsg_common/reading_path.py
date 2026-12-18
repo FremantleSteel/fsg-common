@@ -162,6 +162,22 @@ def dependabot_actor() -> bool:
     )
 
 
+def _fetch_base_command(repo_root: str, base_sha: str) -> list[str]:
+    """`--depth 1` only in a clone that is already shallow: in a full clone it
+    makes `base_sha` a graft with no parents, which cuts every ancestry check
+    below it for the clone and all its worktrees."""
+    try:
+        shallow = subprocess.run(
+            ["git", "rev-parse", "--is-shallow-repository"],
+            cwd=repo_root, capture_output=True, text=True, timeout=30,
+            check=False).stdout.strip() == "true"
+    except (OSError, subprocess.TimeoutExpired):
+        shallow = False
+    if shallow:
+        return ["git", "fetch", "--depth", "1", "origin", base_sha]
+    return ["git", "fetch", "origin", base_sha]
+
+
 def local_file_touched_since(
     base_sha: str, repo_root: str, paths: tuple[str, ...]
 ) -> bool | None:
@@ -191,10 +207,9 @@ def local_file_touched_since(
         # best-effort network fetch of just that commit, then one more try --
         # never attempted when the first diff already worked.
         try:
-            subprocess.run(
-                ["git", "fetch", "--depth", "1", "origin", base_sha],
-                cwd=repo_root, capture_output=True, text=True, timeout=30,
-                check=False)
+            subprocess.run(_fetch_base_command(repo_root, base_sha),
+                           cwd=repo_root, capture_output=True, text=True,
+                           timeout=30, check=False)
             result = _diff()
         except (OSError, subprocess.TimeoutExpired):
             return None
