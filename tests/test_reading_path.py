@@ -288,6 +288,34 @@ class DependabotActorExemption(unittest.TestCase):
             run("commit", "-aq", "-m", "edit")
             self.assertTrue(rp.local_file_touched_since(base, tmp, ("CLAUDE.md",)))
 
+    def test_a_missing_base_fetched_into_a_full_clone_leaves_it_full(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            origin, clone = Path(tmp) / "origin", Path(tmp) / "clone"
+            origin.mkdir()
+
+            def run(cwd, *args):
+                return sp.run(["git", *args], cwd=cwd, check=True,
+                              capture_output=True, text=True).stdout.strip()
+            run(origin, "init", "-q", "-b", "main")
+            run(origin, "config", "user.email", "t@example.com")
+            run(origin, "config", "user.name", "t")
+            (origin / "CLAUDE.md").write_text("one\n", encoding="utf-8")
+            run(origin, "add", "CLAUDE.md")
+            run(origin, "commit", "-q", "-m", "first")
+            run(tmp, "clone", "-q", origin.as_uri(), str(clone))
+            run(clone, "config", "user.email", "t@example.com")
+            run(clone, "config", "user.name", "t")
+            run(origin, "checkout", "-q", "-b", "later")
+            (origin / "other.txt").write_text("x\n", encoding="utf-8")
+            run(origin, "add", "other.txt")
+            run(origin, "commit", "-q", "-m", "base the clone has not fetched")
+            base = run(origin, "rev-parse", "HEAD")
+            (clone / "CLAUDE.md").write_text("two\n", encoding="utf-8")
+            run(clone, "commit", "-aq", "-m", "edit")
+
+            self.assertTrue(rp.local_file_touched_since(base, str(clone), ("CLAUDE.md",)))
+            self.assertEqual(run(clone, "rev-parse", "--is-shallow-repository"), "false")
+
     def test_local_file_touched_since_reads_the_real_local_history(self):
         repo_root = str(Path(__file__).resolve().parents[1])
         self.assertFalse(rp.local_file_touched_since("HEAD", repo_root, ("CLAUDE.md",)))
